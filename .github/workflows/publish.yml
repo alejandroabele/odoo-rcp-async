@@ -1,0 +1,30 @@
+name: Publicar en npm
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write # Trusted Publishing (OIDC): no hace falta un NPM_TOKEN
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Verificar que el tag coincida con la versión de package.json
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "$version" ]; then
+            echo "::error::El tag $GITHUB_REF_NAME no coincide con package.json ($version)"
+            exit 1
+          fi
+      - name: Verificar que el módulo cargue
+        run: node -e "new (require('./'))()"
+      - run: npm publish
