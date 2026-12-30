@@ -1,8 +1,11 @@
 {
   "name": "odoo-rcp-async",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "description": "library for Odoo using JSON-RPC",
   "main": "./lib/index.js",
+  "files": [
+    "lib"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/alejandroabele/odoo-rcp-async.git"
